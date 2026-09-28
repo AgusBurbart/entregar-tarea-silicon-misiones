@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Counter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Contador de caracteres</h1>
+    <p class="subtitle">Escribí algo acá abajo y mirá cómo se actualizan los números en vivo.</p>
+
+    <textarea
+      id="texto"
+      rows="6"
+      placeholder="Empezá a escribir acá..."
+    ></textarea>
+
+    <div class="progreso" aria-hidden="true">
+      <div id="barra" class="progreso__relleno"></div>
+    </div>
+
+    <p id="aviso" class="aviso" role="status" hidden>
+      Te pasaste del límite de caracteres.
+    </p>
+
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <span id="caracteres" class="tarjeta__numero">0</span>
+        <span class="tarjeta__label">Caracteres</span>
+      </div>
+      <div class="tarjeta">
+        <span id="palabras" class="tarjeta__numero">0</span>
+        <span class="tarjeta__label">Palabras</span>
+      </div>
+      <div class="tarjeta">
+        <span id="sinEspacios" class="tarjeta__numero">0</span>
+        <span class="tarjeta__label">Sin espacios</span>
+      </div>
+      <div class="tarjeta">
+        <span id="restantes" class="tarjeta__numero">0</span>
+        <span class="tarjeta__label">Restan</span>
+      </div>
+    </div>
+
+    <button id="limpiar" type="button" class="boton-limpiar">Limpiar</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
