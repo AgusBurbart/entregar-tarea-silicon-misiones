@@ -19,16 +19,27 @@ export function armarPermitidos({ mayusculas, minusculas, numeros, simbolos }) {
   return permitidos;
 }
 
+// Número entero al azar entre 0 y max - 1 con crypto.getRandomValues, que es
+// criptográficamente seguro (Math.random no lo es). Descarta los valores del
+// final del rango que no completan una vuelta entera: así todos los
+// caracteres tienen la misma probabilidad de salir (sin sesgo del módulo).
+function enteroAlAzar(max) {
+  const limite = Math.floor(0x100000000 / max) * max;
+  const numero = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(numero);
+  } while (numero[0] >= limite);
+  return numero[0] % max;
+}
+
 // Paso 6 (b) — Elige `longitud` caracteres al azar del string de permitidos.
-// Nota: Math.random alcanza para este proyecto; en una app real de
-// contraseñas se usaría crypto.getRandomValues (es criptográficamente seguro).
 export function crearPassword(longitud, opciones) {
   const permitidos = armarPermitidos(opciones);
   if (permitidos === "") return "";
 
   let resultado = "";
   for (let i = 0; i < longitud; i++) {
-    resultado += permitidos[Math.floor(Math.random() * permitidos.length)];
+    resultado += permitidos[enteroAlAzar(permitidos.length)];
   }
   return resultado;
 }

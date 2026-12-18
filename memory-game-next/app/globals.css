@@ -105,6 +105,9 @@ body {
 }
 
 .ficha__interior {
+  /* Es un <span>: sin display: block el ancho y el alto no se aplican
+     y las caras de la ficha quedan de 0 px. */
+  display: block;
   position: relative;
   width: 100%;
   height: 100%;
